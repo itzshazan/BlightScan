@@ -12,6 +12,6 @@ export function uuid() {
 
 /** Only allow internal paths as redirect targets (prevents open redirects). */
 export function safeRedirect(path: string | null | undefined, fallback = "/dashboard") {
-  if (!path || !path.startsWith("/") || path.startsWith("//")) return fallback;
+  if (!path?.startsWith("/") || path.startsWith("//") || /[\\\u0000-\u001f]/.test(path)) return fallback;
   return path;
 }

@@ -5,7 +5,10 @@ import { classPhoto } from "@/lib/photos";
 import { ScanCTA } from "@/components/auth-cta";
 import { LibrarySearch } from "./library-search";
 
-export const metadata = { title: "Disease Library" };
+export const metadata = {
+  title: { absolute: "Early vs. Late Blight on Tomatoes: Symptoms Compared | BlightScan" },
+  description: "Compare early and late blight on tomato leaves with photos and a side-by-side guide to the first symptoms, spot patterns and speed of spread.",
+};
 
 const columns = diseases.map((d) => ({ ...d, tone: d.label === "early_blight" ? "text-early" : "text-late" }));
 
@@ -23,8 +26,8 @@ export default function DiseasesPage() {
       <section className="pb-20 pt-14 md:pt-20">
         <div className="container">
           <p className="eyebrow">Tomato disease guide</p>
-          <h1 className="display-1 mt-5 max-w-[14ch]">Know what to look for.</h1>
-          <p className="lead mt-5 max-w-[46ch]">Explore the blight classes BlightScan detects and compare their most common symptoms.</p>
+          <h1 className="display-1 mt-5 max-w-[22ch]">How to tell early and late blight apart on tomato leaves</h1>
+          <p className="lead mt-5 max-w-[46ch]">Early blight often starts on the lowest leaves as brown spots with target-like rings. Late blight often appears as water-soaked patches near leaf tips or edges that darken and spread quickly.</p>
           <LibrarySearch diseases={diseases} />
         </div>
       </section>
@@ -109,7 +112,7 @@ export default function DiseasesPage() {
       <section className="py-20">
         <div className="container flex flex-col items-start justify-between gap-6 rounded-[28px] bg-deep px-8 py-12 text-deep-ink md:flex-row md:items-center md:px-14">
           <h2 className="display-3 max-w-xl">Not sure what the leaf shows?</h2>
-          <ScanCTA variant="light">Scan a Leaf</ScanCTA>
+          <ScanCTA variant="light" showAccountNote>Scan a Leaf</ScanCTA>
         </div>
       </section>
     </>

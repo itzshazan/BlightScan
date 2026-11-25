@@ -7,7 +7,7 @@ import { ScanCTA } from "@/components/auth-cta";
 import { Button } from "@/components/ui/button";
 import { Faq } from "@/components/ui/accordion";
 import { diseases, healthy } from "@/lib/diseases";
-import { model } from "@/lib/site";
+import { evaluation, model } from "@/lib/site";
 import { classPhoto } from "@/lib/photos";
 
 const steps = [
@@ -21,6 +21,8 @@ const detect = [
   ...diseases.map((d) => ({ ...d, href: `/diseases/${d.slug}`, variant: d.label, tone: d.label === "early_blight" ? "text-early" : "text-late" })),
 ];
 
+const accuracySummary = `In our tests, BlightScan correctly classified ${evaluation.lab.accuracy}% of ${evaluation.lab.n} lab photos and ${evaluation.field.accuracy}% of ${evaluation.field.n} field photos.`;
+
 const faqs = [
   { q: "Is it free?", a: "Yes. BlightScan is a university project and free to use. You only need an account so your scans and fields are saved to you." },
   {
@@ -28,8 +30,8 @@ const faqs = [
     a: "Tomato only, and three classes: healthy, early blight and late blight. Other problems, such as septoria leaf spot, bacterial spot or nutrient deficiency, are not recognised and may be mislabelled.",
   },
   {
-    q: "How accurate is it?",
-    a: "The model's author reports 98.7% accuracy on PlantVillage photos of leaves the model never saw during training. Details are on the How It Works page. Lab photos are cleaner than field photos, so expect lower accuracy in the field. Every result shows a confidence score, and low-confidence results are flagged.",
+    q: "How accurate is BlightScan on field photos?",
+    a: accuracySummary,
   },
   {
     q: "Do I need internet?",
@@ -57,8 +59,8 @@ export default function HomePage() {
             <p className="lead mt-6 max-w-[34ch]">
               Snap a photo of one tomato leaf. In seconds you get a diagnosis with a confidence score, clear treatment steps and a 7-day spread forecast for your field.
             </p>
-            <div data-intro="text" className="mt-9 flex flex-wrap gap-3">
-              <ScanCTA />
+            <div data-intro="text" className="mt-9 flex flex-wrap items-start gap-3">
+              <ScanCTA showAccountNote />
               <Button href="#how-it-works" variant="outline" size="lg">
                 See How It Works
               </Button>
@@ -159,15 +161,16 @@ export default function HomePage() {
               <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#7bf6d1]">Model at a glance</p>
               <h2 className="display-2 mt-4 max-w-[26ch]">Trained on tens of thousands of labelled leaves.</h2>
             </div>
-            <Button href="/how-it-works" variant="light" size="lg" className="shrink-0">
-              Read the technology
-            </Button>
+
           </div>
-          <ul className="mt-16 grid gap-y-12 sm:grid-cols-3 sm:gap-x-10">
+          <p className="mt-5 max-w-2xl text-lg">{accuracySummary}</p>
+          <Link href="/how-it-works#test-results" className="mt-3 inline-block font-medium underline underline-offset-4">
+            See test results and limitations
+          </Link>
+          <ul className="mt-12 grid gap-y-12 sm:grid-cols-2 sm:gap-x-10">
             {[
               { v: model.datasetImages.toLocaleString("en-IN"), l: "Training photos", s: "PlantVillage, 38 crop and disease classes" },
               { v: String(model.classes), l: "Classes reported", s: "Healthy, early blight, late blight" },
-              model.metrics.accuracy != null && { v: `${model.metrics.accuracy}%`, l: "Reported accuracy", s: "On leaves the model never saw, by its author" },
               model.avgResponseMs != null && { v: `${(model.avgResponseMs / 1000).toFixed(1)}s`, l: "Average response", s: "Photo to result" },
             ]
               .filter((x): x is { v: string; l: string; s: string } => !!x)

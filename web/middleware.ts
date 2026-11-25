@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { safeRedirect } from "@/lib/utils";
 import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseEnabled } from "@/lib/supabase/env";
 
@@ -18,7 +19,10 @@ function decide(req: NextRequest, signedIn: boolean, role: string | null): URL |
     url.search = `?redirect=${encodeURIComponent(pathname + search)}`;
     return url;
   }
-  if (match(pathname, GUEST_ONLY) && signedIn) return new URL("/dashboard", req.url);
+  if (match(pathname, GUEST_ONLY) && signedIn) {
+    const target = new URL(safeRedirect(req.nextUrl.searchParams.get("redirect")), req.url);
+    return match(target.pathname, GUEST_ONLY) ? new URL("/dashboard", req.url) : target;
+  }
   if (pathname.startsWith("/admin")) {
     if (role !== "admin" && role !== "expert") return new URL("/dashboard", req.url);
     // Experts only get the review queue.

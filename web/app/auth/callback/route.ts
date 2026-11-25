@@ -8,7 +8,12 @@ import { safeRedirect } from "@/lib/utils";
 export async function GET(req: NextRequest) {
   const { searchParams, origin } = req.nextUrl;
   const next = safeRedirect(searchParams.get("next"));
-  const loginError = (msg: string) => NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(msg)}`);
+  const loginError = (msg: string) => {
+    const url = new URL("/login", origin);
+    url.searchParams.set("error", msg);
+    if (searchParams.has("next")) url.searchParams.set("redirect", next);
+    return NextResponse.redirect(url);
+  };
 
   if (searchParams.get("error")) return loginError(searchParams.get("error_description") ?? "Sign-in was cancelled or failed. Please try again.");
   if (!supabaseEnabled) return NextResponse.redirect(`${origin}${next}`);

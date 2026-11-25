@@ -193,7 +193,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Our own evaluation: lab vs field, ruled comparison table */}
-      <section className="section">
+      <section id="test-results" className="section scroll-mt-20">
         <div className="container grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
           <div>
             <p className="eyebrow">Our own test</p>

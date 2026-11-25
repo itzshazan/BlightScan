@@ -13,6 +13,8 @@ import { safeRedirect } from "@/lib/utils";
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
+  const redirect = params.get("redirect");
+  const next = safeRedirect(redirect);
   const { signIn, mode } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,7 +37,7 @@ function LoginForm() {
     setBusy(true);
     try {
       await signIn({ email, password, remember });
-      router.push(safeRedirect(params.get("redirect")));
+      router.push(next);
       router.refresh();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Invalid email or password");
@@ -67,7 +69,7 @@ function LoginForm() {
       <GoogleButton />
       <p className="mt-5 text-center text-[15px] text-muted">
         Don&apos;t have an account?{" "}
-        <Link href="/signup" className="font-medium text-accent hover:underline">
+        <Link href={redirect ? `/signup?redirect=${encodeURIComponent(next)}` : "/signup"} className="font-medium text-accent hover:underline">
           Create an account
         </Link>
       </p>

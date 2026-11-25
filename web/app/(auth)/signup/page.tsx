@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type ChangeEvent, type FormEvent } from "react";
 import { toast } from "sonner";
 import { MailCheck } from "lucide-react";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, FormField, Input, PasswordInput } from "@/components/ui/field";
 import { AuthHeading, Divider, GoogleButton } from "@/components/auth-bits";
 import { useAuth } from "@/lib/auth";
+import { safeRedirect } from "@/lib/utils";
 
 const EMPTY = { name: "", email: "", password: "", confirm: "", agree: false };
 type Values = typeof EMPTY;
@@ -25,6 +26,9 @@ function validate(v: Values) {
 
 function SignupForm() {
   const router = useRouter();
+  const redirect = useSearchParams().get("redirect");
+  const next = safeRedirect(redirect);
+  const loginHref = redirect ? `/login?redirect=${encodeURIComponent(next)}` : "/login";
   const { signUp, signIn, mode } = useAuth();
   const [v, setV] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -39,10 +43,10 @@ function SignupForm() {
     if (Object.keys(errs).length) return;
     setBusy(true);
     try {
-      const needsConfirmation = await signUp({ fullName: v.name.trim(), email: v.email, password: v.password });
+      const needsConfirmation = await signUp({ fullName: v.name.trim(), email: v.email, password: v.password, next });
       if (needsConfirmation) setSent(true);
       else {
-        router.push("/dashboard");
+        router.push(next);
         router.refresh();
       }
     } catch (err) {
@@ -63,7 +67,7 @@ function SignupForm() {
           We sent a confirmation link to <span className="font-medium text-ink">{v.email}</span>. Open it to activate your account.
         </p>
         <div className="mt-8 flex flex-col gap-2">
-          <Button href="/login" size="lg">
+          <Button href={loginHref} size="lg">
             Go to log in
           </Button>
           {mode === "demo" && (
@@ -71,7 +75,7 @@ function SignupForm() {
               variant="ghost"
               onClick={async () => {
                 await signIn({ email: v.email, password: v.password, fullName: v.name });
-                router.push("/dashboard");
+                router.push(next);
                 router.refresh();
               }}
             >
@@ -126,7 +130,7 @@ function SignupForm() {
       <GoogleButton />
       <p className="mt-5 text-center text-[15px] text-muted">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-accent hover:underline">
+        <Link href={loginHref} className="font-medium text-accent hover:underline">
           Log in
         </Link>
       </p>

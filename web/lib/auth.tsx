@@ -16,7 +16,7 @@ interface AuthValue {
   mode: "demo" | "supabase";
   signIn: (input: { email: string; password: string; remember?: boolean; fullName?: string }) => Promise<void>;
   /** Returns true when the user must confirm their email before logging in. */
-  signUp: (input: { fullName: string; email: string; password: string }) => Promise<boolean>;
+  signUp: (input: { fullName: string; email: string; password: string; next: string }) => Promise<boolean>;
   signInWithGoogle: (next: string) => Promise<void>;
   sendPasswordReset: (email: string) => Promise<void>;
   updatePassword: (password: string, currentPassword?: string) => Promise<void>;
@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await updateUser("demo-farmer", patch);
   }, []);
 
-  const signUp = useCallback<AuthValue["signUp"]>(async ({ fullName, email, password }) => {
+  const signUp = useCallback<AuthValue["signUp"]>(async ({ fullName, email, password, next }) => {
     if (!supabaseEnabled) {
       await new Promise((r) => setTimeout(r, 700));
       return true;
@@ -89,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabaseBrowser().auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName }, emailRedirectTo: `${origin()}/auth/callback` },
+      options: { data: { full_name: fullName }, emailRedirectTo: `${origin()}/auth/callback?next=${encodeURIComponent(next)}` },
     });
     if (error) throw new Error(error.message);
     return !data.session;
