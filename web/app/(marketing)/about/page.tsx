@@ -4,7 +4,10 @@ import { authPhoto, classPhoto } from "@/lib/photos";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: "About",
+  alternates: { canonical: "/about" },
+};
 
 // Grouped by layer, so it reads as an architecture rather than a list of logos.
 const stack: [string, string, string][] = [

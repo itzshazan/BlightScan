@@ -1,8 +1,10 @@
 // Project-level settings. Anything marked TODO is filled in from real results, never invented.
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const site = {
   name: "BlightScan",
   tagline: "Early blight detection for tomato growers",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: configuredSiteUrl?.startsWith("https://") ? configuredSiteUrl : "https://blight-scan.vercel.app",
   github: "https://github.com/itzshazan/BlightScan",
   linkedin: "https://www.linkedin.com/in/shazan-khan-0017b3380",
   email: "shazankhan324@gmail.com",

@@ -3,7 +3,11 @@ import type { LucideIcon } from "lucide-react";
 import { ScanCTA } from "@/components/auth-cta";
 import { evaluation, model } from "@/lib/site";
 
-export const metadata = { title: "How It Works" };
+export const metadata = {
+  title: "How BlightScan Detects and Forecasts Tomato Blight",
+  description: "See how BlightScan analyses tomato leaf photos, how it performed on lab and field images, and how it forecasts blight spread risk.",
+  alternates: { canonical: "/how-it-works" },
+};
 
 type PipelineNode = { icon: LucideIcon; t: string; s: string };
 

@@ -20,7 +20,12 @@ type Params = { params: { slug: string } };
 
 export function generateMetadata({ params }: Params) {
   const d = getDisease(params.slug);
-  return d ? { title: d.name, description: d.deck } : {};
+  if (!d) return {};
+  return {
+    title: d.name + " on Tomatoes: Symptoms and Photos",
+    description: d.deck,
+    alternates: { canonical: "/diseases/" + d.slug },
+  };
 }
 
 const conditionIcons = [Thermometer, Droplets, CloudRain];

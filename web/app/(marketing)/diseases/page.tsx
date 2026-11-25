@@ -6,6 +6,7 @@ import { ScanCTA } from "@/components/auth-cta";
 import { LibrarySearch } from "./library-search";
 
 export const metadata = {
+  alternates: { canonical: "/diseases" },
   title: { absolute: "Early vs. Late Blight on Tomatoes: Symptoms Compared | BlightScan" },
   description: "Compare early and late blight on tomato leaves with photos and a side-by-side guide to the first symptoms, spot patterns and speed of spread.",
 };

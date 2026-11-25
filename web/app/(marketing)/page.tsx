@@ -10,6 +10,12 @@ import { diseases, healthy } from "@/lib/diseases";
 import { evaluation, model } from "@/lib/site";
 import { classPhoto } from "@/lib/photos";
 
+export const metadata = {
+  title: { absolute: "Tomato Blight Detector from a Leaf Photo | BlightScan" },
+  description: "Upload a tomato leaf photo to check for early or late blight. BlightScan shows the likely result, a confidence score and a 7-day blight spread forecast.",
+  alternates: { canonical: "/" },
+};
+
 const steps = [
   { icon: Camera, title: "Photograph a leaf", body: "Take a clear photo of one tomato leaf with your phone, or upload one you already have." },
   { icon: ScanLine, title: "Get an AI diagnosis", body: "A pretrained model labels it Healthy, Early Blight or Late Blight and shows how confident it is." },
@@ -54,10 +60,10 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div className="container grid items-center gap-14 pb-20 pt-12 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-28">
           <div>
-            <p className="eyebrow">AI-assisted tomato crop monitoring</p>
-            <h1 className="display-1 mt-5 max-w-[12ch]">Catch tomato blight before it spreads.</h1>
+            <p className="eyebrow">AI-assisted crop monitoring</p>
+            <h1 className="display-1 mt-5 max-w-[12ch]">Tomato blight detector</h1>
             <p className="lead mt-6 max-w-[34ch]">
-              Snap a photo of one tomato leaf. In seconds you get a diagnosis with a confidence score, clear treatment steps and a 7-day spread forecast for your field.
+              Upload a photo of one tomato leaf to check whether it looks healthy or shows signs of early or late blight. See a confidence score, suggested next steps and a 7-day blight spread forecast for your field.
             </p>
             <div data-intro="text" className="mt-9 flex flex-wrap items-start gap-3">
               <ScanCTA showAccountNote />

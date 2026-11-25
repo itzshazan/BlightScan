@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import { Providers } from "./providers";
+import { site } from "@/lib/site";
 
 // Harvest pairs Besley (display serif) with Muoto (grotesk). Figtree is the closest free grotesk.
 const serif = Besley({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-serif", display: "swap" });
 const sans = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
 
 export const metadata = {
+  metadataBase: new URL(site.url),
   title: { default: "BlightScan: tomato blight detection", template: "%s · BlightScan" },
   description: "Snap a tomato leaf photo. Get a Healthy / Early Blight / Late Blight diagnosis and a 7-day spread forecast for your field.",
 };

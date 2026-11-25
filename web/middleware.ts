@@ -79,5 +79,5 @@ function withCookies(redirect: NextResponse, from: NextResponse) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|api|auth/callback|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|robots\\.txt$|sitemap\\.xml$|api|auth/callback|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)"],
 };
