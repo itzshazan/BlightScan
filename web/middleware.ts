@@ -10,6 +10,16 @@ const ADMIN_ONLY = ["/admin/users", "/admin/messages"];
 
 const match = (pathname: string, list: string[]) => list.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
+// auth-js keeps retrying an unreachable project for longer than Vercel lets middleware run, so give up early.
+const SUPABASE_TIMEOUT_MS = 5000;
+
+/** Resolves to null if Supabase hasn't answered in time. */
+function orNull<T>(request: PromiseLike<T>): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<null>((resolve) => (timer = setTimeout(() => resolve(null), SUPABASE_TIMEOUT_MS)));
+  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
+}
+
 /** Same rules for both modes: returns a redirect URL, or null to continue. */
 function decide(req: NextRequest, signedIn: boolean, role: string | null): URL | null {
   const { pathname, search } = req.nextUrl;
@@ -51,14 +61,13 @@ export async function middleware(req: NextRequest) {
       },
     },
   });
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // No answer counts as signed out: public pages still load, protected ones go to /login.
+  const user = (await orNull(supabase.auth.getUser()))?.data.user ?? null;
 
   let role: string | null = null;
   const { pathname } = req.nextUrl;
   if (user && (match(pathname, PROTECTED) || match(pathname, GUEST_ONLY))) {
-    const { data: profile } = await supabase.from("profiles").select("role, status").eq("id", user.id).single();
+    const profile = (await orNull(supabase.from("profiles").select("role, status").eq("id", user.id).single()))?.data;
     if (profile?.status === "deactivated") {
       await supabase.auth.signOut();
       const url = new URL("/login", req.url);
