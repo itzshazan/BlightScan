@@ -7,6 +7,8 @@ import Image from "next/image";
 import { authPhoto } from "@/lib/photos";
 import { AuthMotion } from "@/components/motion/auth-motion";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     // On desktop the photo panel stays put and only the form column scrolls

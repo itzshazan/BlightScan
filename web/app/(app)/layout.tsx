@@ -3,6 +3,8 @@ import { Sidebar, MobileTabBar } from "@/components/layout/sidebar";
 import { BottomBar } from "@/components/layout/footer";
 import type { ReactNode } from "react";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>

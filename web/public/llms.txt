@@ -1,0 +1,27 @@
+# BlightScan
+
+> BlightScan is a free web app that checks a photo of one tomato leaf and reports Healthy, Early Blight or Late Blight with a confidence score, then forecasts the 7-day risk of blight spread from local weather data. It is a B.Tech CSE (AI & ML) project at Manav Rachna University, Faridabad, India. It covers tomato only, reads one leaf per photo, and is decision support, not a replacement for an agronomist or the local Krishi Vigyan Kendra (KVK).
+
+Accuracy in the project's own tests: 99.1% on 450 clear single-leaf lab photos (PlantVillage), 57.6% on 262 busy field photos (PlantDoc). The app warns when it is not sure.
+
+## Guides
+
+- [Tomato leaf diseases: how to tell early blight, late blight and look-alikes apart](https://blight-scan.vercel.app/guides/tomato-leaf-diseases): comparison of early blight, late blight, Septoria leaf spot, bacterial spot and leaf mold.
+- [How to treat tomato blight](https://blight-scan.vercel.app/guides/tomato-blight-treatment): cultural, organic and fungicide steps for early and late blight.
+- [Tomato blight detection from a photo](https://blight-scan.vercel.app/guides/tomato-blight-detection): how photo-based detection works, its measured accuracy and how to photograph a leaf.
+- [Blight weather and the 7-day spread forecast](https://blight-scan.vercel.app/guides/blight-weather-forecast): the temperature and humidity that favour each blight and how the risk score is calculated.
+
+## Disease library
+
+- [Early blight on tomatoes](https://blight-scan.vercel.app/diseases/early-blight): Alternaria solani; symptoms, conditions, treatment, prevention.
+- [Late blight on tomatoes](https://blight-scan.vercel.app/diseases/late-blight): Phytophthora infestans; symptoms, conditions, treatment, prevention.
+- [Early vs late blight compared](https://blight-scan.vercel.app/diseases)
+
+## About the tool
+
+- [How it works](https://blight-scan.vercel.app/how-it-works): the model, the test results and limitations, and the spread-forecast method.
+- [About](https://blight-scan.vercel.app/about)
+
+## Optional
+
+- [Source code and evaluation results](https://github.com/itzshazan/BlightScan)

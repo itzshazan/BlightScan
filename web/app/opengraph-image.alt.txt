@@ -1,0 +1,1 @@
+BlightScan: tomato blight detection from a leaf photo

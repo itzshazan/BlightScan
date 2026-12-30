@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { AdminNav } from "./admin-nav";
 
 // Role check happens in middleware.ts (admin, or expert → /admin/scans only).
-export const metadata = { title: { default: "Admin", template: "%s · Admin · BlightScan" } };
+export const metadata = { title: { default: "Admin", template: "%s · Admin · BlightScan" }, robots: { index: false, follow: false } };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
