@@ -2,14 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { diseases } from "@/lib/diseases";
 import { classPhoto } from "@/lib/photos";
+import { pageMeta } from "@/lib/seo";
 import { ScanCTA } from "@/components/auth-cta";
 import { LibrarySearch } from "./library-search";
 
-export const metadata = {
-  alternates: { canonical: "/diseases" },
-  title: { absolute: "Early vs. Late Blight on Tomatoes: Symptoms Compared | BlightScan" },
+export const metadata = pageMeta({
+  title: "Early vs. Late Blight on Tomatoes: Symptoms Compared | BlightScan",
   description: "Compare early and late blight on tomato leaves with photos and a side-by-side guide to the first symptoms, spot patterns and speed of spread.",
-};
+  path: "/diseases",
+  absoluteTitle: true,
+});
 
 const columns = diseases.map((d) => ({ ...d, tone: d.label === "early_blight" ? "text-early" : "text-late" }));
 

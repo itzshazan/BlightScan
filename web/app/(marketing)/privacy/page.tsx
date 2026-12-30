@@ -1,8 +1,13 @@
 import { LegalPage } from "@/components/legal-page";
 import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata = pageMeta({
+  title: "Privacy Policy",
+  description: "How BlightScan handles your leaf photos, field locations and account data, and how to delete them.",
+  path: "/privacy",
+});
 
 const sections = [
   {

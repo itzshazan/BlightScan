@@ -17,6 +17,10 @@ const COLUMNS = [
   {
     title: "Resources",
     links: [
+      { label: "Guides", href: "/guides" },
+      { label: "Tomato Blight Treatment", href: "/guides/tomato-blight-treatment" },
+      { label: "Tomato Blight Detection", href: "/guides/tomato-blight-detection" },
+      { label: "Tomato Leaf Diseases", href: "/guides/tomato-leaf-diseases" },
       { label: "Disease Library", href: "/diseases" },
       { label: "Early Blight", href: "/diseases/early-blight" },
       { label: "Late Blight", href: "/diseases/late-blight" },

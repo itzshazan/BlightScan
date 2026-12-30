@@ -9,12 +9,16 @@ import { Faq } from "@/components/ui/accordion";
 import { diseases, healthy } from "@/lib/diseases";
 import { evaluation, model } from "@/lib/site";
 import { classPhoto } from "@/lib/photos";
+import { JsonLd } from "@/components/seo/json-ld";
+import { guides } from "@/lib/guides";
+import { faqLd, pageMeta, webAppLd } from "@/lib/seo";
 
-export const metadata = {
-  title: { absolute: "Tomato Blight Detector from a Leaf Photo | BlightScan" },
+export const metadata = pageMeta({
+  title: "Tomato Blight Detector from a Leaf Photo | BlightScan",
   description: "Upload a tomato leaf photo to check for early or late blight. BlightScan shows the likely result, a confidence score and a 7-day blight spread forecast.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 const steps = [
   { icon: Camera, title: "Photograph a leaf", body: "Take a clear photo of one tomato leaf with your phone, or upload one you already have." },
@@ -56,6 +60,7 @@ const faqs = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={[webAppLd(), faqLd(faqs)]} />
       {/* 1 · Hero */}
       <section className="relative overflow-hidden">
         <div className="container grid items-center gap-14 pb-20 pt-12 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-28">
@@ -189,6 +194,33 @@ export default function HomePage() {
                   <p className="mt-1 text-sm text-deep-muted">{x.s}</p>
                 </li>
               ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Guides: crawlable entry points to the long-form answers */}
+      <section className="section bg-sunken">
+        <div className="container">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Guides</p>
+              <h2 className="display-2 mt-4">Answers for tomato growers</h2>
+            </div>
+            <Link href="/guides" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
+              All guides <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-5 md:grid-cols-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="card group flex h-full flex-col p-7 transition-shadow hover:shadow-xl">
+                  <h3 className="title-card">{g.title}</h3>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-medium">
+                    Read the guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

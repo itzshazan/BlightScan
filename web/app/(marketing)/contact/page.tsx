@@ -1,8 +1,13 @@
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
-export const metadata = { title: "Contact" };
+export const metadata = pageMeta({
+  title: "Contact BlightScan",
+  description: "Questions, bug reports or feedback about BlightScan? Send the team a message.",
+  path: "/contact",
+});
 
 // Two columns, no boxes: who to contact on the left (ruled rows), the form on the right.
 const DETAILS: { label: string; value: React.ReactNode; note?: string }[] = [

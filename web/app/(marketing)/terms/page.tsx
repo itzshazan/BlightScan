@@ -1,8 +1,13 @@
 import { LegalPage } from "@/components/legal-page";
 import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Terms of Use" };
+export const metadata = pageMeta({
+  title: "Terms of Use",
+  description: "The terms for using BlightScan, a free tomato blight detection tool that offers decision support, not professional advice.",
+  path: "/terms",
+});
 
 const sections = [
   {

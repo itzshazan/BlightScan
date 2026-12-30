@@ -2,12 +2,15 @@ import { Building2, CloudSun, Cpu, Github, GraduationCap, Mail } from "lucide-re
 import Image from "next/image";
 import { authPhoto, classPhoto } from "@/lib/photos";
 import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = {
-  title: "About",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMeta({
+  title: "About BlightScan: a free tomato blight detection project",
+  description: "BlightScan is a Manav Rachna University B.Tech (AI & ML) project that checks tomato leaf photos for early and late blight and forecasts spread risk.",
+  path: "/about",
+  absoluteTitle: true,
+});
 
 // Grouped by layer, so it reads as an architecture rather than a list of logos.
 const stack: [string, string, string][] = [

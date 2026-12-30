@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Crumbs } from "@/components/ui/misc";
 import { TreatmentTabs } from "@/components/scan/treatment-tabs";
 import { diseases, getDisease, sources } from "@/lib/diseases";
+import { Faq } from "@/components/ui/accordion";
+import { JsonLd } from "@/components/seo/json-ld";
+import { abs, articleLd, breadcrumbLd, faqLd, isoDate, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { ArticleFooter, PreventionChecklist } from "./article-parts";
 
@@ -18,14 +21,30 @@ export function generateStaticParams() {
 
 type Params = { params: { slug: string } };
 
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** Quick answers, built from the same data the page shows. Also feeds the FAQPage markup. */
+function quickAnswers(d: NonNullable<ReturnType<typeof getDisease>>, related: NonNullable<ReturnType<typeof getDisease>>) {
+  const name = d.name.toLowerCase();
+  return [
+    { q: `What causes ${name} on tomatoes?`, a: `${d.name} is caused by ${d.pathogen}, ${d.pathogenType === "Fungus" ? "a fungus" : "an oomycete, or water mould, not a true fungus"}. ${d.favourable_conditions}` },
+    { q: `What does ${name} look like on tomato leaves?`, a: `Typical signs: ${d.symptoms.slice(0, 3).map(lower).join("; ")}.` },
+    { q: `How does ${name} spread?`, a: d.spread_mode },
+    { q: `How do you control ${name}?`, a: `Start with: ${d.treatment_organic.slice(0, 3).map(lower).join("; ")}. ${d.treatment_chemical[d.treatment_chemical.length - 1]}.` },
+    { q: `How is ${name} different from ${related.name.toLowerCase()}?`, a: `${d.name}: ${d.shortSymptom} ${related.name}: ${related.shortSymptom}` },
+  ];
+}
+
 export function generateMetadata({ params }: Params) {
   const d = getDisease(params.slug);
   if (!d) return {};
-  return {
-    title: d.name + " on Tomatoes: Symptoms and Photos",
-    description: d.deck,
-    alternates: { canonical: "/diseases/" + d.slug },
-  };
+  return pageMeta({
+    title: `${d.name} on Tomatoes: Symptoms and Treatment`,
+    description: `${d.name} on tomatoes (${d.pathogen}): ${d.deck} Symptoms, treatment and prevention.`,
+    path: "/diseases/" + d.slug,
+    type: "article",
+    modified: isoDate(site.legalUpdated),
+  });
 }
 
 const conditionIcons = [Thermometer, Droplets, CloudRain];
@@ -42,11 +61,26 @@ export default function DiseaseDetail({ params }: Params) {
     ["spread", "How it spreads"],
     ["management", "Management options"],
     ["prevention", "Prevention checklist"],
+    ["faq", "Quick answers"],
     ["compare", `Compare with ${related.name.toLowerCase()}`],
   ];
 
+  const faqs = quickAnswers(d, related);
+  const path = "/diseases/" + d.slug;
+
   return (
     <>
+      <JsonLd
+        data={[
+          articleLd({ headline: `${d.name} on tomatoes: symptoms, causes and treatment`, description: d.summary, path, modified: isoDate(site.legalUpdated), image: abs(main.src.src) }),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Disease Library", path: "/diseases" },
+            { name: d.name, path },
+          ]),
+          faqLd(faqs),
+        ]}
+      />
       {/* Header band: fills the first screen on lg+ so the article never peeks in underneath.
           Text is pinned to the gallery's top and bottom edges. The gallery's width is capped so its
           height (main photo is 4:5) fits the screen: height ≈ width ÷ 1.2. */}
@@ -171,6 +205,23 @@ export default function DiseaseDetail({ params }: Params) {
               <section id="prevention" className="scroll-mt-24">
                 <h2 className="rule-h2">Prevention checklist</h2>
                 <PreventionChecklist items={d.prevention} storageKey={`bs-prevent-${d.slug}`} />
+              </section>
+
+              <section id="faq" className="scroll-mt-24">
+                <h2 className="rule-h2">Quick answers</h2>
+                <div className="mt-6">
+                  <Faq items={faqs} />
+                </div>
+                <p className="mt-6 text-[15px]">
+                  <span className="font-semibold">Read more:</span>{" "}
+                  <Link href="/guides/tomato-blight-treatment" className="text-accent hover:underline">
+                    How to treat tomato blight
+                  </Link>{" "}
+                  ·{" "}
+                  <Link href="/guides/tomato-leaf-diseases" className="text-accent hover:underline">
+                    Tomato leaf diseases compared
+                  </Link>
+                </p>
               </section>
 
               <section id="compare" className="scroll-mt-24">
